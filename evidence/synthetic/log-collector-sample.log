@@ -1,0 +1,13 @@
+# Fabricated central-log-collector sample export for the fictional Synthco
+# organisation, invented for this case study. Not derived from any real
+# system, organisation, or person. Source hosts below are limited to the
+# production database cluster, which is why this is the case study's
+# example of a scope mismatch (see CASE_STUDY.md, Control D): the control
+# names servers, workstations, and network devices, and this export
+# covers only the database cluster.
+2026-06-15T00:14:02Z prod-db-01 auth session opened for account svc-dbadmin
+2026-06-15T01:02:47Z prod-db-02 auth failed password attempt for account svc-dbadmin
+2026-06-15T01:02:59Z prod-db-02 auth session opened for account svc-dbadmin
+2026-06-15T04:31:10Z prod-db-03 config privilege grant recorded on schema billing_synthetic
+2026-06-15T09:47:33Z prod-db-01 auth session closed for account svc-dbadmin
+2026-06-15T18:20:05Z prod-db-03 auth session opened for account svc-backup

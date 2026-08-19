@@ -1,0 +1,20 @@
+{
+  "_synthetic": "Fabricated identity-provider policy export for the fictional Synthco organisation, invented for this case study. Not derived from any real system, organisation, or person.",
+  "source_system": "synthco-idp.example (synthetic)",
+  "group": "Production Administrators",
+  "member_count": 14,
+  "policy": {
+    "name": "prod-admin-mfa-required",
+    "enabled": true,
+    "applies_to_groups": ["Production Administrators", "Break Glass"],
+    "requires_second_factor": true,
+    "permitted_factors": ["hardware_token", "authenticator_app"],
+    "password_only_sign_in_permitted": false
+  },
+  "accounts": [
+    {"account": "svc-admin-01@synthco.example", "second_factor": "hardware_token", "enrolled": true},
+    {"account": "svc-admin-02@synthco.example", "second_factor": "hardware_token", "enrolled": true},
+    {"account": "breakglass-01@synthco.example", "second_factor": "hardware_token", "enrolled": true}
+  ],
+  "accounts_without_second_factor": 0
+}

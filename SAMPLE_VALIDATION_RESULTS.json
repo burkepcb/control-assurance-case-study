@@ -1,0 +1,75 @@
+{
+  "schema": "control-assurance-case-study/validation-results-extract/v1",
+  "note": "PUBLIC DEMONSTRATION EXTRACT. A small, curated, public-safe subset covering only the five controls in this case study, adapted for readability from the underlying evidence-validation facts. It is not byte-identical to any internal engine output, and it is not itself an assurance conclusion -- see ABOUT_THE_METHOD.md and LIMITATIONS.md.",
+  "organisation": "Synthco (synthetic)",
+  "evaluation_basis": "fixed synthetic snapshot date",
+  "controls": [
+    {
+      "control_id": "CTRL-001",
+      "title": "Multi-factor authentication for administrative access",
+      "requirement_id": "REQ-001",
+      "facts": [
+        "REQUIRED_EVIDENCE_PRESENT",
+        "REFERENCE_VALID",
+        "SOURCE_PRESENT",
+        "CURRENT",
+        "SCOPE_MATCH",
+        "HASH_MATCH"
+      ],
+      "candidate_state": "CANDIDATE_NO_GAP_IDENTIFIED"
+    },
+    {
+      "control_id": "CTRL-002",
+      "title": "Full-disk encryption on laptops and workstations",
+      "requirement_id": "REQ-002",
+      "facts": [
+        "REQUIRED_EVIDENCE_PRESENT",
+        "REFERENCE_VALID",
+        "SOURCE_PRESENT",
+        "STALE",
+        "SCOPE_MATCH",
+        "HASH_MATCH"
+      ],
+      "candidate_state": "CANDIDATE_GAP_IDENTIFIED"
+    },
+    {
+      "control_id": "CTRL-003",
+      "title": "Quarterly review of privileged account access",
+      "requirement_id": "REQ-003",
+      "facts": [
+        "REQUIRED_EVIDENCE_MISSING"
+      ],
+      "candidate_state": "CANDIDATE_GAP_IDENTIFIED"
+    },
+    {
+      "control_id": "CTRL-004",
+      "title": "Centralised collection of security-relevant event logs",
+      "requirement_id": "REQ-004",
+      "facts": [
+        "REQUIRED_EVIDENCE_PRESENT",
+        "REFERENCE_VALID",
+        "SOURCE_PRESENT",
+        "CURRENT",
+        "SCOPE_MISMATCH",
+        "HASH_MATCH"
+      ],
+      "candidate_state": "CANDIDATE_GAP_IDENTIFIED"
+    },
+    {
+      "control_id": "CTRL-006",
+      "title": "Annual security awareness training for staff",
+      "requirement_id": "REQ-006",
+      "facts": [
+        "REQUIRED_EVIDENCE_PRESENT",
+        "REFERENCE_VALID",
+        "UNSUPPORTED_ASSERTION",
+        "CURRENT",
+        "SCOPE_MATCH",
+        "HASH_MATCH"
+      ],
+      "candidate_state": "CANDIDATE_GAP_IDENTIFIED"
+    }
+  ],
+  "vocabulary_note": "Every value in 'facts' and 'candidate_state' above is drawn from a closed, deterministic vocabulary. None of the following ever appears as an automated output, in this extract or in the underlying engine: CONTROL_EFFECTIVE, COMPLIANT, RISK_ACCEPTED, EXCEPTION_ACCEPTED, FINAL_ASSURANCE_APPROVED. Those are reserved for a human decision record.",
+  "human_decision": "HUMAN_DECISION_REQUIRED for every control listed above. No decision has been recorded."
+}
