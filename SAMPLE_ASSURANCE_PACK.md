@@ -6,9 +6,14 @@ byte-identical export of any internal tool's output. See
 [ABOUT_THE_METHOD.md](ABOUT_THE_METHOD.md) for how a real pack is produced
 and checked, and [LIMITATIONS.md](LIMITATIONS.md) for what this is not.
 
-Evaluation basis (the date these facts were established as of): a fixed
-synthetic snapshot date. All "current" / "stale" / "expired" facts below
-are relative to that date, not to today.
+The linked evidence files are public-safe adapted presentation copies, not
+the canonical private files whose digests were checked. This public
+repository does not contain the governed metadata, private manifest, or
+executable validator needed to rerun those checks.
+
+Evaluation basis (the date these facts were established as of): the fixed
+synthetic snapshot date 2026-08-18. All "current" / "stale" / "expired"
+facts below are relative to that date, not to today.
 
 For every control below, **Human decision: `HUMAN_DECISION_REQUIRED`.**
 Nothing in this demonstration resolves that field. It is resolved by an
@@ -29,16 +34,17 @@ accounts as well as day-to-day administrative accounts.
   ([evidence/synthetic/mfa-policy-export.json](evidence/synthetic/mfa-policy-export.json)),
   showing MFA required and enrolled for the named administrative group.
 - **Objective validation facts:** evidence present; reference valid;
-  source artefact resolves; current (inside its validity window);
-  declared scope matches the requirement exactly; metadata and artefact
-  digests both match.
+  source artefact resolves; the record's declared validity window includes
+  the evaluation basis; declared scope text matches the requirement
+  exactly; private-manifest digests for the metadata and source artefact
+  both match.
 - **Gap / issue:** none identified by the deterministic checks.
 - **Candidate assessment:** `CANDIDATE_NO_GAP_IDENTIFIED`. No adverse
   fact was derived. Open questions for a human reviewer remain — does the
   export actually cover break-glass accounts, which the control calls out
   separately, and is the named group the complete population of
   administrative access, or one group among several? No automated check
-  reads the contents of the export closely enough to answer either.
+  interprets the export's contents to answer either.
 - **Human decision:** `HUMAN_DECISION_REQUIRED`
 
 ---
@@ -76,19 +82,21 @@ enabled before they are provisioned to staff.
   full-disk encryption status across the laptop and workstation fleet.
 - **Evidence available:** one endpoint-management export
   ([evidence/synthetic/disk-encryption-export.csv](evidence/synthetic/disk-encryption-export.csv)),
-  correctly scoped, but collected well outside the currency period this
-  review applies.
+  whose record declares the expected scope, but whose validity window
+  closed well before the evaluation basis.
 - **Objective validation facts:** evidence present; reference valid;
   source artefact resolves; declared scope matches the requirement;
   metadata and artefact digests both match — but currency check returns
   `STALE`: its validity window closed before the evaluation basis.
 - **Gap / issue:** the encryption position on record is over a year old;
   nothing more recent is bound to this requirement.
-- **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. Every structural
-  check on the item passes except currency. Open questions: has a fleet
-  encryption export been collected since the old one expired, and has the
-  device population changed enough that a re-collection would cover
-  devices the old export never did?
+- **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. Every defined check
+  on the item except currency returns a non-adverse result. Open questions:
+  has a fleet encryption export been collected since the old one expired;
+  has the device population changed enough that a re-collection would cover
+  devices the old export never did; and does any evidence establish that
+  encryption was enabled before provisioning rather than only at the time
+  of collection?
 - **Human decision:** `HUMAN_DECISION_REQUIRED`
 
 ---
@@ -101,23 +109,27 @@ central log collector and retained for a minimum period.
 - **Expected evidence:** a log-collector export covering the control's
   full stated scope — all production servers, workstations, and network
   devices.
+- **Requirement boundary:** the nominated requirement in this extract
+  checks collection coverage. It does not establish the control's minimum
+  retention period, which requires separate human review and evidence.
 - **Evidence available:** one log-collector sample
   ([evidence/synthetic/log-collector-sample.log](evidence/synthetic/log-collector-sample.log)),
-  current and digest-matched, but covering only the production database
-  cluster.
+  whose record is current and whose private-manifest digests matched, but
+  covering only the production database cluster.
 - **Objective validation facts:** evidence present; reference valid;
   source artefact resolves; current; metadata and artefact digests both
   match — but scope check returns `SCOPE_MISMATCH`: the item's declared
   scope is narrower than the requirement's expected scope.
 - **Gap / issue:** nothing bound to this requirement covers workstations
   or network devices, which the control explicitly names.
-- **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. The evidence is
-  real and current; it simply answers a narrower question than the
-  control asks. Open questions: is central log collection actually in
-  place for workstations and network devices with this sample just
-  narrower than the deployment, or is collection genuinely limited to the
-  database cluster — and if so, what is the remediation timeline for the
-  rest of the stated scope?
+- **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. The source artefact
+  is present and its record is current; it answers a narrower question
+  than the control asks. Open questions: does central log collection include
+  workstations and network devices, with this sample merely narrower than
+  the deployment, or is collection genuinely limited to the database
+  cluster — and if so, what is the remediation timeline for the rest of the
+  stated scope? What configuration or report establishes the minimum
+  retention period stated by the control?
 - **Human decision:** `HUMAN_DECISION_REQUIRED`
 
 ---

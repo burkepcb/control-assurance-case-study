@@ -1,8 +1,20 @@
 {
   "schema": "control-assurance-case-study/validation-results-extract/v1",
-  "note": "PUBLIC DEMONSTRATION EXTRACT. A small, curated, public-safe subset covering only the five controls in this case study, adapted for readability from the underlying evidence-validation facts. It is not byte-identical to any internal engine output, and it is not itself an assurance conclusion -- see ABOUT_THE_METHOD.md and LIMITATIONS.md.",
+  "note": "PUBLIC DEMONSTRATION EXTRACT. A small, curated, public-safe subset covering only the five controls in this case study, adapted for readability from the underlying evidence-validation facts. It is not byte-identical to any internal engine output, is not itself an assurance conclusion, and cannot be rerun from this public repository because the validator, governed metadata, and private manifest are not included -- see ABOUT_THE_METHOD.md and LIMITATIONS.md.",
   "organisation": "Synthco (synthetic)",
-  "evaluation_basis": "fixed synthetic snapshot date",
+  "evaluation_basis": "2026-08-18 (fixed synthetic snapshot date)",
+  "fact_semantics": {
+    "REQUIRED_EVIDENCE_PRESENT": "At least one evidence record is bound to the requirement; this does not establish sufficiency.",
+    "REQUIRED_EVIDENCE_MISSING": "No evidence record is bound to the requirement.",
+    "REFERENCE_VALID": "The evidence record names a requirement that lists the record back.",
+    "SOURCE_PRESENT": "The record's source_reference resolves to a governed source file.",
+    "CURRENT": "The record's declared valid_until date is on or after 2026-08-18.",
+    "STALE": "The record's declared valid_until date is before 2026-08-18.",
+    "SCOPE_MATCH": "The record's declared scope text matches the requirement's expected scope after whitespace normalisation; this does not establish actual semantic coverage.",
+    "SCOPE_MISMATCH": "The record's declared scope text differs from the requirement's expected scope.",
+    "HASH_MATCH": "The metadata bytes and, where a source exists, the source-file bytes matched the private manifest. For an unsupported assertion, only the metadata digest exists and matches.",
+    "UNSUPPORTED_ASSERTION": "The record has source_reference null and therefore no underlying source artefact."
+  },
   "controls": [
     {
       "control_id": "CTRL-001",
@@ -70,6 +82,6 @@
       "candidate_state": "CANDIDATE_GAP_IDENTIFIED"
     }
   ],
-  "vocabulary_note": "Every value in 'facts' and 'candidate_state' above is drawn from a closed, deterministic vocabulary. None of the following ever appears as an automated output, in this extract or in the underlying engine: CONTROL_EFFECTIVE, COMPLIANT, RISK_ACCEPTED, EXCEPTION_ACCEPTED, FINAL_ASSURANCE_APPROVED. Those are reserved for a human decision record.",
+  "vocabulary_note": "Every value in 'facts' and 'candidate_state' above is drawn from a closed, deterministic vocabulary. CANDIDATE_GAP_IDENTIFIED means at least one adverse deterministic fact was present. CANDIDATE_NO_GAP_IDENTIFIED means only that these checks produced no adverse deterministic fact; it does not mean evidence is sufficient or a control is effective. None of the following ever appears as an automated output, in this extract or in the underlying engine: CONTROL_EFFECTIVE, COMPLIANT, RISK_ACCEPTED, EXCEPTION_ACCEPTED, FINAL_ASSURANCE_APPROVED. Those are reserved for a human decision record.",
   "human_decision": "HUMAN_DECISION_REQUIRED for every control listed above. No decision has been recorded."
 }

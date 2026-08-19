@@ -1,14 +1,19 @@
 # Control Assurance Case Study
 
-An organisation says a security control is implemented.
+This is a static, public-safe case-study export using only synthetic data.
+The executable validator, evidence metadata records, and manifest remain in
+the underlying private MVP.
 
-This demonstration shows how the supporting evidence can be checked before
-a human reviewer relies on that assertion.
+An organisation says a security control is implemented. This demonstration
+shows how supplied supporting material can be organised and how defined
+record and file properties can be checked before a human reviewer decides
+whether that assertion is supported.
 
 The workflow distinguishes between:
 
-- evidence that exists;
-- evidence that is current and correctly scoped;
+- evidence records that are bound to a requirement and source files that
+  exist;
+- declared validity and declared-scope comparisons;
 - missing, stale, mismatched or unsupported evidence;
 - candidate findings;
 - the final human assurance decision.
@@ -46,8 +51,8 @@ exception should stand.
 **Expected evidence:** a current privileged-account list, a review date, a
 reviewer identity, and an approval or result.
 
-**Evidence found:** none. No review record for the current period is
-bound to this control at all.
+**Evidence record found in the governed set:** none. No review record for
+the current period is bound to this control at all.
 
 **Candidate finding:** current operation of the control cannot yet be
 established from the available evidence.
@@ -56,7 +61,7 @@ established from the available evidence.
 
 This is not merely a conceptual description — it is one of five fully
 worked synthetic controls in [CASE_STUDY.md](CASE_STUDY.md), each showing a
-different evidence state a reviewer actually runs into.
+different illustrative evidence state.
 
 ## What's in this repository
 
@@ -65,25 +70,25 @@ different evidence state a reviewer actually runs into.
 | [CASE_STUDY.md](CASE_STUDY.md) | The walkthrough: one synthetic organisation, five controls, five different evidence states |
 | [SAMPLE_ASSURANCE_PACK.md](SAMPLE_ASSURANCE_PACK.md) | What a reviewer is actually handed — evidence facts, candidate assessment, and open questions, per control |
 | [SAMPLE_CONTROL_SUMMARY.md](SAMPLE_CONTROL_SUMMARY.md) | A one-page summary table across all five controls |
-| [SAMPLE_VALIDATION_RESULTS.json](SAMPLE_VALIDATION_RESULTS.json) | The machine-readable facts underneath the pack |
+| [SAMPLE_VALIDATION_RESULTS.json](SAMPLE_VALIDATION_RESULTS.json) | A curated machine-readable extract of the underlying validation facts |
 | [ABOUT_THE_METHOD.md](ABOUT_THE_METHOD.md) | How the trust model works, in plain language |
 | [LIMITATIONS.md](LIMITATIONS.md) | What this is not, stated plainly |
-| [evidence/synthetic/](evidence/synthetic/) | The fabricated evidence files behind the example |
+| [evidence/synthetic/](evidence/synthetic/) | Public-safe adapted copies of the fabricated source files used in the example |
 
 Everything above is readable directly on GitHub. No installation, no code,
 and no command line is needed to understand the demonstration.
 
 ## The capability this demonstrates
 
-> I help organisations prepare and review cybersecurity control evidence
-> before audits, questionnaires and assurance reviews.
+> This demonstrates a capability to support organisations with preparing
+> and reviewing cybersecurity control evidence before audits,
+> questionnaires and assurance reviews.
 
-Evidence can be organised and checked for missing, stale, incorrectly
-scoped or unsupported material before a human reviewer makes the
-assurance decision. That is a distinct, useful step that sits before an
-audit or a security questionnaire response — and it is the step most
-often done informally, under time pressure, with no consistent record of
-what was actually checked.
+Supplied evidence can be organised and checked for structural absence,
+declared currency, declared-scope mismatches, broken bindings, and records
+with no source artefact before a human reviewer makes the assurance
+decision. The resulting candidate pack records what was checked and what
+still requires human judgement.
 
 ### Suited to work such as
 
@@ -92,7 +97,7 @@ what was actually checked.
 - control evidence review
 - evidence currency checking (spotting evidence that has gone stale)
 - control-to-evidence mapping
-- gap identification
+- candidate evidence-gap identification
 - third-party / vendor security review preparation
 - general GRC documentation support
 
@@ -116,8 +121,12 @@ the other.
 
 ## Provenance
 
-This case study is a public-safe export, built from a private technical
-MVP. All organisation names, evidence, and identifiers in this repository
-are synthetic — see
+This case study is a static public-safe export built from a private
+technical MVP. The public evidence files and validation JSON are curated or
+adapted presentation copies, not the canonical digest-bound inputs or
+byte-identical engine output. This repository therefore does not contain
+the validator, governed metadata, or manifest needed to rerun the checks.
+All organisation names, evidence, and identifiers in this repository are
+synthetic — see
 [evidence/synthetic/README.md](evidence/synthetic/README.md) and
 [LIMITATIONS.md](LIMITATIONS.md).

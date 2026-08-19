@@ -4,6 +4,10 @@ The evidence files in this folder support the five-control walkthrough in
 [../../CASE_STUDY.md](../../CASE_STUDY.md) and
 [../../SAMPLE_ASSURANCE_PACK.md](../../SAMPLE_ASSURANCE_PACK.md).
 
+They are public-safe adapted presentation copies of synthetic source files,
+not the canonical private files referenced by the underlying manifest. The
+private digest results therefore cannot be rerun against these copies.
+
 - **All data here is fabricated.** "Synthco," its accounts, its devices,
   its hostnames, and every value in these files were invented for this
   demonstration.
@@ -21,11 +25,11 @@ The evidence files in this folder support the five-control walkthrough in
 
 ## Files
 
-| File | Supports | Demonstrates |
+| File | Supports | Scenario in the case study |
 | --- | --- | --- |
-| `mfa-policy-export.json` | MFA for administrative access | well-supported evidence |
-| `disk-encryption-export.csv` | Full-disk encryption on laptops/workstations | stale evidence |
-| `log-collector-sample.log` | Centralised security-event logging | scope mismatch |
+| `mfa-policy-export.json` | MFA for administrative access | current record; source present |
+| `disk-encryption-export.csv` | Full-disk encryption on laptops/workstations | stale record |
+| `log-collector-sample.log` | Centralised security-event logging | declared-scope mismatch |
 
 Two of the five controls in the case study deliberately have **no** file
 here:

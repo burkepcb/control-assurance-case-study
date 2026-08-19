@@ -22,8 +22,9 @@ This case study:
   audit, questionnaire, or assurance review — it does not stand in for
   the audit itself, or for the judgement of the person conducting it.
 - **demonstrates evidence-readiness and control-assurance support**, not
-  automated compliance. The distinction matters: this shows what evidence
-  exists and what state it's in, not whether an organisation "passes."
+  automated compliance. The distinction matters: this reports which
+  records and source files are registered and the defined states those
+  checks produce, not whether an organisation "passes."
 - **does not automatically determine control effectiveness.** Every
   control in this case study ends at `HUMAN_DECISION_REQUIRED`, by
   design, with no automated path around that.
@@ -33,9 +34,10 @@ This case study:
 
 ## On the author
 
-This repository demonstrates a practical capability: organising and
-checking control evidence so a human reviewer can make a faster, better
-supported assurance decision. It is not a claim to be a certified
-auditor, an ISO lead auditor, a CISO, or a senior GRC consultant. Any of
-those credentials, if relevant to a piece of work, would be established
-separately and explicitly — not implied by this repository.
+This repository demonstrates a practical capability: organising supplied
+control evidence, mapping it to nominated requirements, reporting defined
+record and file checks, and preparing a traceable candidate pack for human
+review. It is not a claim to be a certified auditor, an ISO lead auditor, a
+CISO, or a senior GRC consultant. Any of those credentials, if relevant to
+a piece of work, would be established separately and explicitly — not
+implied by this repository.

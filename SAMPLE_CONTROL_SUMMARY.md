@@ -6,10 +6,10 @@ A one-page view across the five controls worked through in
 
 | Control | Evidence state | Key issue | Human review |
 | --- | --- | --- | --- |
-| MFA for administrative access | Supported evidence present | None detected by deterministic checks; open scope questions remain | Required |
-| Quarterly privileged-access review | Missing | Current review evidence absent | Required |
+| MFA for administrative access | Current record; source present | No adverse deterministic fact; actual population coverage remains open | Required |
+| Quarterly privileged-access review | Missing | No current review record is bound | Required |
 | Full-disk encryption on laptops/workstations | Stale | Evidence outside the currency period | Required |
-| Centralised security-event logging | Scope mismatch | Evidence covers only part of the required environment | Required |
+| Centralised security-event logging | Scope mismatch | Record declares only part of the required environment | Required |
 | Annual security awareness training | Unsupported assertion | Claim has no supporting source artefact | Required |
 
 Note deliberately absent from this table: `PASS`, `COMPLIANT`,
