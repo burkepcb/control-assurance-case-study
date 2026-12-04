@@ -21,16 +21,11 @@ This case study:
   evidence-preparation and evidence-review work that comes before an
   audit, questionnaire, or assurance review — it does not stand in for
   the audit itself, or for the judgement of the person conducting it.
-- **demonstrates evidence-readiness and control-assurance support**, not
-  automated compliance. The distinction matters: this reports which
-  records and source files are registered and the defined states those
-  checks produce, not whether an organisation "passes."
-- **does not automatically determine control effectiveness.** Every
-  control in this case study ends at `HUMAN_DECISION_REQUIRED`, by
-  design, with no automated path around that.
-- **is a small demonstration, not an enterprise GRC platform.** It is
-  built around five controls to make the method legible in about five
-  minutes, not to cover a full control catalogue.
+- **shows a sample reviewer pack for five controls.** It uses adapted
+  synthetic files and reports results from a private prototype.
+- **leaves each assurance decision open.** Every control in the sample
+  ends at `HUMAN_DECISION_REQUIRED`. The reviewer decides whether the
+  evidence is sufficient and whether the control is effective.
 
 ## On the author
 
