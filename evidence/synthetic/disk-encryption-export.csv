@@ -1,7 +1,7 @@
 # Fabricated endpoint-management export for the fictional Synthco
 # organisation, invented for this case study. Not derived from any real
 # fleet, organisation, or person. Deliberately old: this is the case
-# study's example of stale evidence (see CASE_STUDY.md, Control C).
+# study's example of stale evidence (see CASE_STUDY.md, CTRL-002).
 device_id,device_type,os_family,full_disk_encryption,last_checked_in
 SYN-LT-0001,laptop,desktop_os_a,enabled,2025-01-09
 SYN-LT-0002,laptop,desktop_os_a,enabled,2025-01-09

@@ -1,19 +1,18 @@
 # Sample assurance pack — Synthco (synthetic), five controls
 
-This is a public demonstration extract, restructured for readability from
-the same underlying facts a full assurance pack would carry. It is not a
-byte-identical export of any internal tool's output. See
-[ABOUT_THE_METHOD.md](ABOUT_THE_METHOD.md) for how a real pack is produced
-and checked, and [LIMITATIONS.md](LIMITATIONS.md) for what this is not.
+This sample pack presents reported hash, reference, currency and scope
+checks and candidate findings from a private prototype. The linked files
+are adapted synthetic examples. Rerunning the checks requires the private
+validator, governed metadata and manifest.
 
-The linked evidence files are public-safe adapted presentation copies, not
-the canonical private files whose digests were checked. This public
-repository does not contain the governed metadata, private manifest, or
-executable validator needed to rerun those checks.
+The scope check compares a record's declared scope text with the
+requirement's expected scope text. The reviewer checks actual coverage
+and decides whether the evidence is sufficient and whether each control
+is effective. See [the method](ABOUT_THE_METHOD.md) and
+[limitations](LIMITATIONS.md) for details.
 
-Evaluation basis (the date these facts were established as of): the fixed
-synthetic snapshot date 2026-08-18. All "current" / "stale" / "expired"
-facts below are relative to that date, not to today.
+The fixed evaluation date is 18 August 2026 (2026-08-18). Current,
+stale and expired refer to that date.
 
 For every control below, **Human decision: `HUMAN_DECISION_REQUIRED`.**
 Nothing in this demonstration resolves that field. It is resolved by an
@@ -21,7 +20,7 @@ authorised human, outside this material, or not at all.
 
 ---
 
-## Control A — Multi-factor authentication for administrative access
+## CTRL-001 Multi-factor authentication for administrative access
 
 Administrative access to production systems requires multi-factor
 authentication in addition to a password or key. Applies to break-glass
@@ -32,48 +31,23 @@ accounts as well as day-to-day administrative accounts.
   (all production servers, network devices, and cloud consoles).
 - **Evidence available:** one identity-provider policy export
   ([evidence/synthetic/mfa-policy-export.json](evidence/synthetic/mfa-policy-export.json)),
-  showing MFA required and enrolled for the named administrative group.
-- **Objective validation facts:** evidence present; reference valid;
-  source artefact resolves; the record's declared validity window includes
-  the evaluation basis; declared scope text matches the requirement
-  exactly; private-manifest digests for the metadata and source artefact
-  both match.
+  whose policy requires MFA for the Production Administrators and Break Glass
+  groups. The export includes one enrolled break-glass account.
+- **Objective validation facts (private prototype run):** evidence present;
+  reference valid; source artefact resolves; the declared expiry date is
+  on or after the evaluation date; declared scope text matches the
+  requirement's expected scope after whitespace normalisation. The metadata
+  and source artefact digests both match the private manifest.
 - **Gap / issue:** none identified by the deterministic checks.
 - **Candidate assessment:** `CANDIDATE_NO_GAP_IDENTIFIED`. No adverse
-  fact was derived. Open questions for a human reviewer remain — does the
-  export actually cover break-glass accounts, which the control calls out
-  separately, and is the named group the complete population of
-  administrative access, or one group among several? No automated check
-  interprets the export's contents to answer either.
+  fact was derived. The reviewer needs to determine whether the export
+  covers all relevant administrative accounts, including all break-glass
+  accounts.
 - **Human decision:** `HUMAN_DECISION_REQUIRED`
 
 ---
 
-## Control B — Quarterly review of privileged account access
-
-Access held by privileged accounts on production systems is reviewed
-each quarter by the relevant system owner, and access no longer required
-is revoked.
-
-- **Expected evidence:** a current privileged-account list, a review
-  date, a reviewer identity, and an approval or result, for the current
-  quarter.
-- **Evidence available:** none. No evidence item is bound to this
-  requirement at all.
-- **Objective validation facts:** `REQUIRED_EVIDENCE_MISSING` — a
-  structural absence, not a broken or unresolved reference.
-- **Gap / issue:** current review evidence is missing outright.
-- **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. There is no
-  record to examine, and therefore nothing about this control's current
-  operation that can be established either way. Open questions: was the
-  review performed and simply not recorded, or not performed at all? If
-  performed, which system owner ran it and what artefact would evidence
-  it?
-- **Human decision:** `HUMAN_DECISION_REQUIRED`
-
----
-
-## Control C — Full-disk encryption on laptops and workstations
+## CTRL-002 Full-disk encryption on laptops and workstations
 
 Company-issued laptops and workstations have full-disk encryption
 enabled before they are provisioned to staff.
@@ -82,12 +56,13 @@ enabled before they are provisioned to staff.
   full-disk encryption status across the laptop and workstation fleet.
 - **Evidence available:** one endpoint-management export
   ([evidence/synthetic/disk-encryption-export.csv](evidence/synthetic/disk-encryption-export.csv)),
-  whose record declares the expected scope, but whose validity window
-  closed well before the evaluation basis.
-- **Objective validation facts:** evidence present; reference valid;
-  source artefact resolves; declared scope matches the requirement;
-  metadata and artefact digests both match — but currency check returns
-  `STALE`: its validity window closed before the evaluation basis.
+  whose record declares the expected scope and an expiry date well
+  before the evaluation date.
+- **Objective validation facts (private prototype run):** evidence present;
+  reference valid; source artefact resolves; declared scope text matches
+  the requirement's expected scope text; metadata and artefact digests both
+  match. The currency check returns `STALE` because the declared expiry
+  date falls before the evaluation date.
 - **Gap / issue:** the encryption position on record is over a year old;
   nothing more recent is bound to this requirement.
 - **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. Every defined check
@@ -101,7 +76,32 @@ enabled before they are provisioned to staff.
 
 ---
 
-## Control D — Centralised collection of security-relevant event logs
+## CTRL-003 Quarterly review of privileged account access
+
+Access held by privileged accounts on production systems is reviewed
+each quarter by the relevant system owner, and access no longer required
+is revoked.
+
+- **Expected evidence:** a current privileged-account list, a review
+  date, a reviewer identity, and an approval or result, for the current
+  quarter.
+- **Evidence available:** none. No evidence item is bound to this
+  requirement at all.
+- **Objective validation facts (private prototype run):**
+  `REQUIRED_EVIDENCE_MISSING` — a structural absence, not a broken or
+  unresolved reference.
+- **Gap / issue:** current review evidence is missing outright.
+- **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. There is no
+  record to examine, and therefore nothing about this control's current
+  operation that can be established either way. Open questions: was the
+  review performed and simply not recorded, or not performed at all? If
+  performed, which system owner ran it and what artefact would evidence
+  it?
+- **Human decision:** `HUMAN_DECISION_REQUIRED`
+
+---
+
+## CTRL-004 Centralised collection of security-relevant event logs
 
 Security-relevant events from production systems are forwarded to a
 central log collector and retained for a minimum period.
@@ -109,32 +109,28 @@ central log collector and retained for a minimum period.
 - **Expected evidence:** a log-collector export covering the control's
   full stated scope — all production servers, workstations, and network
   devices.
-- **Requirement boundary:** the nominated requirement in this extract
-  checks collection coverage. It does not establish the control's minimum
-  retention period, which requires separate human review and evidence.
+- **Requirement boundary:** the scope check compares declared collection
+  scope. The reviewer needs separate evidence that logs are kept for the
+  control's minimum retention period.
 - **Evidence available:** one log-collector sample
   ([evidence/synthetic/log-collector-sample.log](evidence/synthetic/log-collector-sample.log)),
-  whose record is current and whose private-manifest digests matched, but
-  covering only the production database cluster.
-- **Objective validation facts:** evidence present; reference valid;
-  source artefact resolves; current; metadata and artefact digests both
-  match — but scope check returns `SCOPE_MISMATCH`: the item's declared
-  scope is narrower than the requirement's expected scope.
-- **Gap / issue:** nothing bound to this requirement covers workstations
-  or network devices, which the control explicitly names.
-- **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. The source artefact
-  is present and its record is current; it answers a narrower question
-  than the control asks. Open questions: does central log collection include
-  workstations and network devices, with this sample merely narrower than
-  the deployment, or is collection genuinely limited to the database
-  cluster — and if so, what is the remediation timeline for the rest of the
-  stated scope? What configuration or report establishes the minimum
-  retention period stated by the control?
+  with a current record that declares coverage of only the production
+  database cluster. The private-manifest digests matched.
+- **Objective validation facts (private prototype run):** evidence present;
+  reference valid; source artefact resolves; current; metadata and
+  artefact digests both match — but scope check returns `SCOPE_MISMATCH`:
+  the item's declared scope text (the production database cluster) differs
+  from the requirement's expected scope text.
+- **Gap / issue:** the record's declared scope omits workstations and
+  network devices, which the control explicitly names.
+- **Candidate assessment:** `CANDIDATE_GAP_IDENTIFIED`. What evidence shows
+  which production servers, workstations and network devices actually send
+  logs to the collector? What evidence shows how long those logs are kept?
 - **Human decision:** `HUMAN_DECISION_REQUIRED`
 
 ---
 
-## Control E — Annual security awareness training for staff
+## CTRL-006 Annual security awareness training for staff
 
 All staff and contractors with access to company systems complete
 security awareness training at least once every twelve months.
@@ -147,10 +143,11 @@ security awareness training at least once every twelve months.
   this one (see
   [evidence/synthetic/README.md](evidence/synthetic/README.md) for why
   that absence is itself part of the demonstration).
-- **Objective validation facts:** the record is well-formed, binds to its
-  requirement correctly, and is inside its stated validity window — but
-  its source check returns `UNSUPPORTED_ASSERTION`: no artefact reference
-  exists at all.
+- **Objective validation facts (private prototype run):** the record is
+  well formed, linked to its requirement and current based on the declared
+  expiry date. `HASH_MATCH` covers the metadata record only, because
+  there is no source file to hash. The source check returns
+  `UNSUPPORTED_ASSERTION` because there is no source reference.
 - **Gap / issue:** none of the passing checks above is evidence that the
   training was completed. A well-formed, in-date record with no
   supporting artefact is still an unsupported claim.
@@ -162,9 +159,8 @@ security awareness training at least once every twelve months.
 
 ---
 
-## What this pack does not contain
+## Reviewer decisions
 
-There is no section anywhere in this pack, or in the private engine it is
-derived from, that concludes a control is effective, that Synthco is
-compliant, that a gap is acceptable, or that any exception should stand.
-That is deliberate — see [ABOUT_THE_METHOD.md](ABOUT_THE_METHOD.md).
+An authorised reviewer decides whether a control is effective, whether
+Synthco complies, and whether to accept any risks or exceptions. The
+[method](ABOUT_THE_METHOD.md) describes that decision point.

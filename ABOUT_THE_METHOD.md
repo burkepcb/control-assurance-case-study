@@ -14,11 +14,9 @@ artefact that exists independently of the person making the claim, and
 that a reviewer can go and look at.
 
 The case study treats these as two different kinds of thing on purpose.
-Control E (security awareness training) shows why: the claim's record was
-well-formed, inside its declared validity window, and carried the expected
-declared scope — and still had nothing behind it. Only checking specifically
-for a supporting artefact catches that. Nothing about how convincingly a
-claim reads is a substitute for an artefact existing.
+The security awareness training example (CTRL-006) had a well-formed
+record with a current expiry date and the expected declared scope. The
+source check flagged the absence of a supporting artefact.
 
 ## Evidence identity
 
@@ -32,8 +30,7 @@ that absence is reported rather than treated as a match.
 
 ## Deterministic validation
 
-A defined set of comparisons is performed mechanically, the same way every
-time:
+The private prototype applies a defined set of comparisons:
 
 - **required-evidence presence:** whether any evidence record is bound to
   the requirement; presence does not establish sufficiency;
@@ -43,11 +40,14 @@ time:
   governed file, or is null and therefore an unsupported assertion;
 - **declared currency:** whether the record's `valid_until` date is on or
   after the fixed evaluation basis (2026-08-18);
-- **declared scope:** whether the record's scope text is identical to the
-  requirement's expected scope after whitespace normalisation; this does
-  not establish that the artefact actually covers that real-world scope;
+- **declared scope:** whether the record's declared scope text is
+  identical to the requirement's expected scope text after whitespace
+  normalisation; this compares text only and does not establish that the
+  artefact actually covers that real-world scope;
 - **integrity:** whether the metadata bytes and, where a source exists, the
-  source-file bytes match the digests in the private manifest; and
+  source-file bytes match the digests in the private manifest (for an
+  unsupported assertion such as the training example, `HASH_MATCH` covers
+  the metadata record only); and
 - **exception dates:** whether a recorded exception is current or expired
   relative to the same evaluation basis.
 
@@ -60,25 +60,19 @@ rerun from the public files alone.
 ## Candidate analysis is not authority
 
 A first-pass analysis — including one an AI assistant prepares — can
-propose a summary, flag gaps, and raise questions. That analysis is
-treated as **untrusted** until it is checked against the deterministic
-facts above. A candidate assessment that restates a gap as resolved, or
-cites evidence that doesn't actually exist, doesn't get to stand. Only an
-analysis that passes the defined binding, citation, fact-restatement, and
-candidate-status checks is carried forward into the pack a reviewer sees.
-Passing those checks is weaker than being semantically "correct."
+propose a summary, flag gaps, and raise questions. The private prototype treats
+that analysis as **untrusted**. Its gate rejects invalid bindings and
+citations, contradictory structured fact restatements, and unsupported
+candidate statuses. It also rejects unsupported fact labels in candidate
+prose. Only candidates that pass these checks reach the reviewer. The
+reviewer assesses what the prose claims about the evidence. Reproducing
+the rejection checks requires the private prototype.
 
 ## The human decision
 
-Nowhere in this method — not in the deterministic checks, not in the
-candidate analysis, not in the assurance pack — does automation conclude
-that a control is effective, that an organisation is compliant, that a
-risk is accepted, that an exception should stand, or that assurance is
-approved. Those conclusions are reserved permanently for an authorised
-human, made outside the automated part of the process, and recorded
-separately.
+An authorised human makes and records decisions about control effectiveness,
+compliance, risk acceptance, exception acceptance, and assurance approval.
+The automated workflow leaves each of those decisions open.
 
-Every control in this case study, without exception, ends the same way:
-**human decision required.** That is not a placeholder waiting to be
-filled in by a future version — it is the boundary the whole method
-exists to hold.
+The five examples end at `HUMAN_DECISION_REQUIRED`. The public pack
+shows the inputs to that decision.

@@ -2,7 +2,7 @@
 # organisation, invented for this case study. Not derived from any real
 # system, organisation, or person. Source hosts below are limited to the
 # production database cluster, which is why this is the case study's
-# example of a scope mismatch (see CASE_STUDY.md, Control D): the control
+# example of a scope mismatch (see CASE_STUDY.md, CTRL-004): the control
 # names servers, workstations, and network devices, and this export
 # covers only the database cluster.
 2026-06-15T00:14:02Z prod-db-01 auth session opened for account svc-dbadmin
