@@ -47,20 +47,6 @@ sample ends at `HUMAN_DECISION_REQUIRED`. The
 [method](ABOUT_THE_METHOD.md) explains how the checks work and the
 [limitations](LIMITATIONS.md) describe the scope of the example.
 
-## A small paid pilot
-
-I can help design and test a workflow for one recurring control evidence
-review task. We would agree on a small set of authorised material and
-acceptance criteria with your reviewer. I would return a repeatable
-workflow, a candidate evidence pack and a short record of what your
-reviewer accepts, corrects or leaves open.
-
-Where there's a comparable baseline, we would compare total hands-on
-time, including review and corrections. We'd record elapsed time and
-tool costs where available, keeping setup separate from repeat runs.
-The results would help you decide whether to continue, change the
-workflow or stop.
-
 ## Related work
 
 The [Governed AI Delivery Exemplar](https://github.com/burkepcb/governed-ai-delivery-exemplar)
